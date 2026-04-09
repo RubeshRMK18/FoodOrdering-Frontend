@@ -1,0 +1,23 @@
+<p>register works!</p>
+
+<form action="">
+    <label for="username">Username:</label>
+    <input type="text" id="username" [(ngModel)]="formData.username">
+    
+    <label for="password">Password:</label>
+    <input type="password" id="password" [(ngModel)]="formData.password">
+    
+    <button type="button" (click)="Register()">Register</button>
+</form>
+
+<div>
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Password</th>
+        </tr>
+        <tr>
+            <td>{{ formData.username }}</td>
+            <td>{{ formData.password }}</td>
+        </tr>
+    </table>
