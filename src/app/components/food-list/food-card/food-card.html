@@ -1,0 +1,13 @@
+<div class="food-card">
+  <img [src]="food.imageUrl" [alt]="food.name" class="food-img" />
+
+  <div class="food-info">
+    <span class="food-category">{{ food.category }}</span>
+    <h3 class="food-name">{{ food.name }}</h3>
+    <p class="food-price">₹{{ food.price }}</p>
+  </div>
+
+  <button class="btn-add" (click)="onAddToCart()">
+    Add to Cart
+  </button>
+</div>

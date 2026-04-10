@@ -1,0 +1,59 @@
+<div class="food-list-page">
+
+  <div class="food-header">
+    <h1>Our Menu</h1>
+    <input
+      type="text"
+      placeholder="Search items..."
+      class="search-input"
+      [(ngModel)]="searchQuery"
+      (input)="onSearch(searchQuery)"
+    />
+  </div>
+
+  <!-- Category Filter Tabs -->
+  <div class="category-tabs">
+    @for (cat of categories; track cat) {
+      <button
+        class="tab-btn"
+        [class.active]="selectedCategory === cat"
+        (click)="onCategoryChange(cat)"
+      >
+        {{ cat }}
+      </button>
+    }
+  </div>
+
+  <!-- Loading State -->
+  @if (loading) {
+    <div class="state-msg">
+      <span class="spinner"></span>
+      Loading menu...
+    </div>
+  }
+
+  <!-- Error State -->
+  @if (!loading && error) {
+    <div class="state-msg error">
+      {{ error }}
+    </div>
+  }
+
+  <!-- Food Grid -->
+  @if (!loading && !error) {
+    <div class="food-grid">
+      @for (food of filteredFoods; track food.id) {
+        <app-food-card
+          [food]="food"
+          (addToCart)="onAddToCart($event)"
+        />
+      }
+      @empty {
+        <div class="state-msg">
+          No items found.
+        </div>
+      }
+    </div>
+  }
+
+</div>
