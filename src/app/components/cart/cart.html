@@ -1,0 +1,38 @@
+<div class="cart-container">
+    <h2>Shopping Cart</h2>
+    
+    <!-- Display Cart Items (GET) -->
+    <div *ngIf="cartItems.length > 0; else emptyCart">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of cartItems">
+                    <td>{{ item.name }}</td>
+                    <td>${{ item.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ item.price * item.quantity }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <ng-template #emptyCart>
+        <p>Your cart is empty</p>
+    </ng-template>
+
+    <!-- Add New Item (POST) -->
+    <div class="add-item-form">
+        <h3>Add Item to Cart</h3>
+        <input type="text" placeholder="Item Name" [(ngModel)]="newItem.name">
+        <input type="number" placeholder="Price" [(ngModel)]="newItem.price" min="0">
+        <input type="number" placeholder="Quantity" [(ngModel)]="newItem.quantity" min="1">
+        <button (click)="addItem()">Add to Cart</button>
+    </div>
+</div>
